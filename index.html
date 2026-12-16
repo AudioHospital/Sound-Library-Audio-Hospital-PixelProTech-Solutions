@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
+<meta name="description" content="Sound Library by Audio Hospital: free live tapes, shellac records, radio theatre, audiobooks and more, with a live check-up on every track.">
+<title>Sound Library · Audio Hospital</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="38" height="38">
+    <div>
+      <h1>Sound Library</h1>
+      <p>Audio Hospital · PixelProTech Solutions</p>
+    </div>
+  </div>
+  <svg class="ecg" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 H120 L130 16 L138 4 L148 27 L158 10 L166 16 H400"/></svg>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" class="on" data-v="drum" aria-selected="true">The Drum</button>
+  <button role="tab" data-v="search" aria-selected="false">Search</button>
+  <button role="tab" data-v="shelf" aria-selected="false">Shelf <span id="shelfN"></span></button>
+</nav>
+
+<main>
+  <section id="v-drum" class="view on" aria-label="Collections">
+    <div id="drum" aria-label="Rotating drum of collections. Drag to spin, tap a core to open it.">
+      <div id="ring"></div>
+    </div>
+    <p class="hint">Drag the drum to spin it. Tap a core to open it.</p>
+    <p id="tally" class="tally" aria-live="polite"></p>
+  </section>
+
+  <section id="v-search" class="view" aria-label="Search">
+    <form id="sform" autocomplete="off">
+      <input id="sq" type="search" placeholder="Search titles, artists, subjects" aria-label="Search">
+      <button type="submit">Search</button>
+    </form>
+    <div class="scope" role="group" aria-label="Where to search">
+      <button type="button" class="on" data-scope="ia">Archive collections</button>
+      <button type="button" data-scope="ov">Open CC sounds</button>
+    </div>
+    <div id="chips" class="chips"></div>
+    <p id="sstat" class="stat" aria-live="polite"></p>
+    <ul id="sres" class="list"></ul>
+    <button id="smore" class="more" hidden>Load more</button>
+  </section>
+
+  <section id="v-shelf" class="view" aria-label="Your shelf">
+    <p id="shelfEmpty" class="stat">Nothing on your shelf yet. Tap the star on any track to keep it here.</p>
+    <ul id="shelfList" class="list"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Recordings stream from the Internet Archive and Openverse. Each one belongs to its creator: listening here is free, but reuse depends on the licence shown on the item.</p>
+  <p>A PixelProTech Solutions product · Audio Hospital</p>
+</footer>
+
+<aside id="ward" aria-hidden="true" aria-label="Collection">
+  <div class="ward-head">
+    <div>
+      <h2 id="wTitle"></h2>
+      <p id="wNote"></p>
+    </div>
+    <button id="wClose" aria-label="Close collection">Close</button>
+  </div>
+  <div class="ward-tools">
+    <form id="wform" autocomplete="off"><input id="wq" type="search" placeholder="Search inside this core" aria-label="Search inside this core"></form>
+    <div class="scope" role="group" aria-label="Sort">
+      <button type="button" class="on" data-sort="downloads desc">Most listened</button>
+      <button type="button" data-sort="addeddate desc">Newest</button>
+    </div>
+  </div>
+  <p id="wstat" class="stat" aria-live="polite"></p>
+  <ul id="wlist" class="list"></ul>
+  <button id="wmore" class="more" hidden>Load more</button>
+</aside>
+
+<section id="dock" hidden aria-label="Player">
+  <div id="dockBody">
+    <canvas id="mon" aria-label="Live waveform and spectrum"></canvas>
+    <div class="vitals" aria-label="Live check-up">
+      <div><span>LEVEL</span><b id="vLv">--</b><i>dBFS</i></div>
+      <div><span>PEAK</span><b id="vPk">--</b><i>dBFS</i></div>
+      <div><span>BRIGHTNESS</span><b id="vBr">--</b><i>Hz</i></div>
+      <div><span>DYNAMICS</span><b id="vDy">--</b><i>dB</i></div>
+    </div>
+    <p id="verdict" class="verdict"></p>
+    <ol id="tracks" class="tracks"></ol>
+  </div>
+  <div class="now">
+    <button id="bPrev" aria-label="Previous track">&#9198;</button>
+    <button id="bPlay" class="big" aria-label="Play or pause">&#9654;</button>
+    <button id="bNext" aria-label="Next track">&#9197;</button>
+    <div class="meta"><b id="nT">Nothing playing</b><span id="nS"></span></div>
+    <button id="bSave" aria-label="Save to shelf">&#9733;</button>
+    <button id="bExp" aria-label="Show or hide the check-up">Check-up &#9662;</button>
+  </div>
+  <div class="seek"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:20px">Sound Library needs JavaScript to run.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
